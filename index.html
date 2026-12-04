@@ -1,768 +1,177 @@
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>
-      Aldo Florez | Desarrollador Full Stack, IoT y Visión Artificial
-    </title>
-    <meta
-      name="description"
-      content="Portafolio de Aldo Florez, Desarrollador Full Stack e Ingeniero Mecatrónico especializado en la creación de aplicaciones web, móviles, proyectos de IoT y soluciones con Visión Artificial."
-    />
-    <meta
-      name="keywords"
-      content="Aldo Florez, Desarrollador Full Stack, Ingeniero Mecatrónico, IoT, Visión Artificial, React, Node.js, FastAPI, React Native, Portafolio, Proyectos de tecnología"
-    />
-    <meta name="author" content="Aldo Florez" />
-    <link rel="canonical" href="https://aldoveloper.github.io/" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="assets/img/favicon/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/img/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="assets/img/favicon/favicon-16x16.png"
-    />
-    <link rel="manifest" href="assets/img/favicon/site.webmanifest" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aldoveloper.github.io/" />
-    <meta
-      property="og:title"
-      content="Aldo Florez | Desarrollador Full Stack, IoT y Visión Artificial"
-    />
-    <meta
-      property="og:description"
-      content="Explora los proyectos innovadores de Aldo Florez en desarrollo web, IoT y IA."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      property="og:image"
-      content="https://aldoveloper.github.io/assets/img/og-image.png"
-    />
-    <meta property="twitter:url" content="https://aldoveloper.github.io/" />
-    <meta
-      property="twitter:title"
-      content="Aldo Florez | Desarrollador Full Stack, IoT y Visión Artificial"
-    />
-    <meta
-      property="twitter:description"
-      content="Explora los proyectos innovadores de Aldo Florez en desarrollo web, IoT y IA."
-    />
-
-    <meta
-      property="twitter:image"
-      content="https://aldoveloper.github.io/assets/img/og-image.png"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "sfjqg4owbv");
-    </script>
-
-    <meta
-      name="google-site-verification"
-      content="EfErD5J5b-v5hHXAVik2xZgcIVhqOhtg-5OeCK6t1Q8"
-    />
-  </head>
-  <!-- Chat Avatar Flotante -->
-  <div
-    id="chat-avatar"
-    class="fixed bottom-6 right-6 z-50 flex flex-col items-end"
-  >
-    <!-- Botón flotante con tu foto y texto -->
-    <button
-      id="open-chat-btn"
-      class="relative flex flex-col items-center gap-0 shadow-2xl rounded-full px-3 py-2 hover:scale-105 hover:shadow-pink-300 transition-all duration-300 animate-bounce backdrop-blur-md bg-transparent border-0"
-    >
-      <!-- Ping animado -->
-      <span class="absolute -top-1 -right-1 flex h-2 w-2">
-        <span
-          class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"
-        ></span>
-        <span
-          class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"
-        ></span>
-      </span>
-      <img
-        src="assets/img/avatar_af.png"
-        alt="Aldo AI"
-        class="w-8 h-8 rounded-full border-2 border-pink-500 object-cover shadow"
-      />
-      <span class="font-bold text-pink-600 drop-shadow text-sm"
-        >Pregúntame</span
-      >
-    </button>
-    <div
-      id="chat-window"
-      class="w-80 max-w-full rounded-xl shadow-xl border border-gray-200 mt-3 hidden flex-col bg-white/90 backdrop-blur-md transition-all duration-300 opacity-0 scale-95"
-    >
-      <div
-        class="p-4 border-b flex items-center gap-2 bg-gray-900 text-white rounded-t-xl"
-      >
-        <img
-          src="assets/img/avatar_af.png"
-          alt="Aldo AI"
-          class="w-8 h-8 rounded-full border-2 border-pink-300 object-cover"
-        />
-        <span class="font-bold tracking-wide">Aldo AI</span>
-        <button
-          id="close-chat-btn"
-          class="ml-auto text-white hover:text-pink-400 text-xl leading-none"
-        >
-          &times;
-        </button>
-      </div>
-      <div
-        id="chat-messages"
-        class="p-4 h-64 overflow-y-auto text-sm bg-white text-gray-700"
-      ></div>
-      <div
-        id="preset-questions-container"
-        class="p-3 border-b border-gray-100 bg-white grid grid-cols-2 gap-2"
-      >
-        <button
-          onclick="sendPresetQuestion('¿Quién es Aldo?', this)"
-          class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full hover:bg-gray-200 transition-colors cursor-pointer text-left"
-        >
-          ¿Quién es Aldo Florez?
-        </button>
-        <button
-          onclick="sendPresetQuestion('Háblame de su experiencia.', this)"
-          class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full hover:bg-gray-200 transition-colors cursor-pointer text-left"
-        >
-          Háblame de su experiencia.
-        </button>
-        <button
-          onclick="sendPresetQuestion('¿Qué tecnologías usa?', this)"
-          class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full hover:bg-gray-200 transition-colors cursor-pointer text-left"
-        >
-          ¿Qué tecnologías usas Aldo AI?
-        </button>
-      </div>
-      <!-- <div id="chat-messages" class="p-4 h-64 overflow-y-auto text-sm bg-white text-gray-700"></div> -->
-      <form id="chat-form" class="flex border-t border-gray-100 bg-white">
-        <input
-          id="chat-input"
-          type="text"
-          class="flex-1 p-2 border-0 focus:outline-none rounded-bl-xl bg-transparent text-gray-700 placeholder:text-gray-400"
-          placeholder="Hazme una pregunta..."
-          autocomplete="off"
-        />
-        <button
-          type="submit"
-          class="bg-gray-900 hover:bg-gray-800 text-white px-4 rounded-br-xl transition flex items-center justify-center"
-        >
-          <i class="ti ti-send"></i>
-        </button>
-      </form>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Aldo Florez. Desarrollo full stack, ingeniería mecatrónica, visión artificial y metrología.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Aldo Florez | Desarrollo Full Stack e Ingeniería Mecatrónica</title>
+  <link rel="canonical" href="https://aldoveloper.github.io/">
+  <link rel="icon" href="assets/img/favicon/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aldoveloper.github.io/">
+  <meta property="og:title" content="Aldo Florez | Desarrollo Full Stack e Ingeniería Mecatrónica">
+  <meta property="og:description" content="Proyectos de software, visión artificial y automatización.">
+  <meta property="og:image" content="https://aldoveloper.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body id="home">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">af.</span> Aldo Florez</a>
+      <nav aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <body class="bg-gray-100 text-gray-900">
-    <nav
-      class="fixed top-0 left-0 right-0 bg-gray-900 bg-opacity-80 backdrop-blur-sm shadow-md z-50"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <div class="flex-shrink-0">
-            <a href="#home" class="text-white font-bold text-xl">Aldo Florez</a>
-          </div>
-          <div class="hidden md:block">
-            <div class="ml-10 flex items-baseline space-x-4">
-              <a href="#sobre-mi" class="nav-link">Sobre mí</a>
-              <a href="#proyectos" class="nav-link">Proyectos</a>
-              <a href="#habilidades" class="nav-link">Habilidades</a>
-              <a href="#contacto" class="nav-link">Contacto</a>
-            </div>
-          </div>
+  <main id="contenido" tabindex="-1">
+    <section id="sobre-mi" class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Desarrollo full stack · Ingeniería mecatrónica</p>
+        <h1 id="hero-title">Aldo<br>Florez<span>.</span></h1>
+        <p class="hero-description">Desarrollo aplicaciones web y móviles e integro software, sensores y visión artificial para resolver problemas del mundo físico.</p>
+        <div class="actions">
+          <a class="button primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="assets/CV-Aldo-Florez.pdf.pdf">Ver CV <span aria-hidden="true">→</span></a>
         </div>
       </div>
-    </nav>
-
-    <header
-      id="home"
-      class="min-h-screen bg-cover bg-center relative flex items-center justify-center text-white"
-      style="background-image: url('assets/img/fondo-hero.jpg')"
-    >
-      <div class="absolute inset-0 bg-black bg-opacity-70"></div>
-
-      <div
-        class="relative z-10 text-center px-6 py-12 flex flex-col items-center justify-center"
-      >
-        <div class="mb-6" data-aos="fade-down">
-          <img
-            src="assets/img/avatar.jpg"
-            alt="Foto de perfil de Aldo Florez, Desarrollador Full Stack"
-            class="w-36 h-36 md:w-48 md:h-48 rounded-full border-4 border-pink-500 shadow-lg object-cover"
-          />
-        </div>
-
-        <h1 class="text-5xl font-bold mb-4" data-aos="fade-up">
-          ¡Hola! Soy <span class="text-indigo-400">Aldo Florez</span>
-        </h1>
-        <span
-          id="typed-text"
-          class="text-2xl h-8 block mb-6"
-          data-aos="fade-up"
-          data-aos-delay="150"
-        ></span>
-
-        <a
-          href="#proyectos"
-          class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full shadow-lg transition transform hover:scale-105 hover:-translate-y-1 header-button"
-          data-aos="zoom-in"
-          data-aos-delay="200"
-        >
-          Explora mi trabajo
-        </a>
-      </div>
-    </header>
-
-    <section class="py-16 px-6 bg-white text-center" id="sobre-mi">
-      <h2 class="text-3xl font-bold mb-4" data-aos="fade-up">Sobre Mí</h2>
-      <p
-        class="max-w-3xl mx-auto text-lg"
-        data-aos="fade-up"
-        data-aos-delay="100"
-      >
-        Soy un <span class="font-bold">Desarrollador Full Stack</span> con
-        sólida experiencia en la creación de aplicaciones web y móviles
-        escalables, utilizando tecnologías como React, Vue.js, React Native,
-        Node.js y FastAPI. Gracias a mi formación en
-        <span class="font-bold">Ingeniería Mecatrónica</span>, combino
-        habilidades de software, hardware y diseño para liderar soluciones
-        innovadoras, especialmente en integración de
-        <span class="font-bold">IoT</span> y
-        <span class="font-bold">Visión Artificial</span>. Mi objetivo es
-        construir herramientas que impacten positivamente en la experiencia del
-        usuario y la eficiencia de los negocios.
-      </p>
+      <figure class="portrait">
+        <img src="assets/img/avatar.jpg" width="1499" height="1404" fetchpriority="high" alt="Retrato de Aldo Florez">
+        <figcaption>Colombia</figcaption>
+      </figure>
     </section>
 
-    <section
-      id="proyectos"
-      class="py-20 px-6 bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white font-orbitron"
-    >
-      <h2
-        class="text-4xl font-bold mb-10 text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-cyan-400"
-      >
-        Portafolio de Innovación: Proyectos Full Stack, IoT y Visión Artificial
-      </h2>
-
-      <div class="flex justify-center space-x-4 mb-10">
-        <button
-          onclick="filterProjects('all', this)"
-          class="filter-btn bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-full transition active"
-        >
-          Todos
-        </button>
-        <button
-          onclick="filterProjects('iot', this)"
-          class="filter-btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full transition"
-        >
-          IoT
-        </button>
-        <button
-          onclick="filterProjects('software', this)"
-          class="filter-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full transition"
-        >
-          Software
-        </button>
-        <button
-          onclick="filterProjects('web', this)"
-          class="filter-btn bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2 rounded-full transition"
-        >
-          Web
-        </button>
+    <section id="proyectos" class="shell section" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Software, hardware e IA</p>
+          <h2 id="projects-title">Proyectos</h2>
+        </div>
+        <a class="text-link" href="https://github.com/Aldoveloper?tab=repositories">Repositorios en GitHub <span aria-hidden="true">→</span></a>
       </div>
-
-      <div
-        id="projects-container"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto"
-      >
-        <!-- <div
-          class="flip-card category-iot category-software"
-          data-aos="zoom-in"
-        >
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img
-                src="assets/img/proyecto1.png"
-                alt="Proyecto Vision Guard AI"
-                class="rounded-xl mb-4"
-              />
-              <h3 class="text-xl font-bold">VISION GUARD AI</h3>
-            </div>
-            <div class="flip-back">
-              <p class="text-sm text-gray-300 mb-4">
-                VisionGuardAI es una aplicación backend diseñada para asistir a
-                personas con discapacidad visual mediante tecnologías de visión
-                artificial. Su función principal es recibir imágenes o frames en
-                formato Base64, procesarlas con modelos avanzados como YOLO y
-                devolver descripciones detalladas del entorno. Este backend no
-                captura imágenes desde la cámara ni genera salidas de audio
-                directamente, sino que se encarga del procesamiento y análisis
-                de las imágenes recibidas.
-              </p>
-              <div class="tags">
-                <span class="tech-pill">ESP32-CAM</span>
-                <span class="tech-pill">WebSocket</span>
-                <span class="tech-pill">FastAPI</span>
-                <span class="tech-pill">React Native</span>
-                <span class="tech-pill">Gemini LLM</span>
-              </div>
-              <a
-                href="https://github.com/Aldoveloper/VisionGuardAI.git"
-                target="_blank"
-                class="github-btn"
-              >
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
+      <div class="project-grid">
+        <article class="project">
+          <img class="project-image" src="assets/img/proyecto1.png" width="1536" height="1024" loading="lazy" alt="Prototipo de gafas VisionGuard junto a sus componentes electrónicos">
+          <div class="project-body">
+            <p class="eyebrow">Python · YOLO</p>
+            <h3>VisionGuard AI</h3>
+            <p>Procesa imágenes y describe el entorno en tiempo real para asistir a personas con discapacidad visual.</p>
+            <a class="text-link" href="https://github.com/Aldoveloper/VisionGuardAI" aria-label="Ver código de VisionGuard AI">Ver código <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-        <div
-          class="flip-card category-software"
-          data-aos="zoom-in"
-          data-aos-delay="200"
-        >
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img
-                src="assets/img/aldoAi.png"
-                alt="Proyecto Asistente de IA Personalizado"
-                class="rounded-xl mb-4"
-              />
-              <h3 class="text-xl font-bold">ASISTENTE DE IA PERSONALIZADO</h3>
-            </div>
-            <div class="flip-back">
-              <p class="text-sm text-gray-300 mb-4">
-                Agente conversacional inteligente que responde preguntas sobre
-                mi perfil, experiencia y proyectos. Desarrollado con
-                arquitectura escalable RAG, utilizando Supabase como base de
-                datos vectorial para contextualizar respuestas, y conectado al
-                potente LLM de Google Gemini para generar respuestas fluidas y
-                precisas. Desplegado en Railway para alta disponibilidad.
-              </p>
-              <div class="tags">
-                <span class="tech-pill">Node.js</span>
-                <span class="tech-pill">Fastify</span>
-                <span class="tech-pill">Google Gemini</span>
-                <span class="tech-pill">Supabase (Vector DB)</span>
-                <span class="tech-pill">Railway (Deploy)</span>
-                <span class="tech-pill">Clean Arch.</span>
-              </div>
-
-              <a
-                href="https://github.com/Aldoveloper/ai-agent-backend.git"
-                target="_blank"
-                class="github-btn"
-              >
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
+        </article>
+        <article class="project">
+          <img class="project-image" src="assets/img/proyecto2.jpeg" width="4160" height="1872" loading="lazy" alt="Prototipo de estación con tres contenedores de reciclaje">
+          <div class="project-body">
+            <p class="eyebrow">Python · ESP32-CAM · Arduino</p>
+            <h3>Sistema de reciclaje con IA</h3>
+            <p>Estación automatizada que identifica residuos con YOLO y Gemini y los dirige al contenedor correspondiente.</p>
+            <a class="text-link" href="https://github.com/Aldoveloper/Sistema-Reciclaje-IA" aria-label="Ver código del sistema de reciclaje con IA">Ver código <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-
-        <div
-          class="flip-card category-iot"
-          data-aos="zoom-in"
-          data-aos-delay="100"
-        >
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img
-                src="assets/img/proyecto2.jpeg"
-                alt="Proyecto Papelera Inteligente que clasifica residuos"
-                class="rounded-xl mb-4"
-              />
-              <h3 class="text-xl font-bold">PAPELERA INTELIGENTE</h3>
-            </div>
-            <div class="flip-back">
-              <p class="text-sm text-gray-300 mb-4">
-                Sistema Arduino con sensores que clasifica residuos por color.
-                Clasificación automática en tiempo real.
-              </p>
-              <div class="tags">
-                <span class="tech-pill">Arduino</span>
-                <span class="tech-pill">TCS3200</span>
-                <span class="tech-pill">Ultrasónico</span>
-                <span class="tech-pill">Servos</span>
-                <span class="tech-pill">C++</span>
-              </div>
-
-              <a
-                href="https://papelera-inteligente-kpf6zx2.gamma.site/"
-                target="_blank"
-                class="github-btn"
-              >
-                <i class="ti ti-world"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="flip-card category-web"
-          data-aos="zoom-in"
-          data-aos-delay="200"
-        >
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img
-                src="assets/img/app2.jpeg"
-                alt="VisionGuard AI APP"
-                class="rounded-xl w-full h-48 object-cover mb-4"
-              />
-              <h3 class="text-xl font-bold">VisionGuard AI APP</h3>
-            </div>
-            <div class="flip-back">
-              <p class="text-sm text-gray-300 mb-4">
-                VisionGuard AI es una aplicación móvil desarrollada con React
-                Native y Expo que permite a los usuarios capturar imágenes desde
-                la cámara del dispositivo y enviarlas a un backend en tiempo
-                real mediante WebSocket. El backend analiza las imágenes usando
-                inteligencia artificial para detectar objetos y texto, y
-                responde con descripciones que son leídas en voz alta por la
-                app. Además, la app incluye un asistente de voz que permite
-                enviar comandos por voz al backend, facilitando la interacción
-                sin necesidad de tocar la pantalla.
-              </p>
-              <div class="tags">
-                <span class="tech-pill">React Native & Expo</span>
-                <span class="tech-pill">expo-camera</span>
-                <span class="tech-pill">expo-speech</span>
-                <span class="tech-pill">WebSocket</span>
-                <span class="tech-pill">Contex Api</span>
-              </div>
-
-              <a
-                href="https://github.com/Aldoveloper/VisionGuardAI_App.git"
-                target="_blank"
-                class="github-btn"
-              >
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-        </div> -->
+        </article>
+      </div>
+      <div class="repo-list">
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/VisionGuardAI_App">VisionGuard AI App <span aria-hidden="true">→</span></a></h3><p>App que envía imágenes al backend y lee en voz alta las descripciones del entorno.</p></div>
+          <span class="tag">React Native · Expo</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/WMS">Sistema de gestión de almacén <span aria-hidden="true">→</span></a></h3><p>Coordina un almacén automatizado con lectura de códigos QR, inventario FIFO y comunicación con microcontroladores.</p></div>
+          <span class="tag">Python · WebSocket · SQLite</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/ai-agent-backend">Asistente conversacional <span aria-hidden="true">→</span></a></h3><p>Backend que recupera contexto desde una base de conocimiento y genera respuestas con Google Gemini.</p></div>
+          <span class="tag">Node.js · Fastify</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/AppClavo">AppClavo <span aria-hidden="true">→</span></a></h3><p>Aplicación para prestamistas informales.</p></div>
+          <span class="tag">JavaScript</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/AppDev">AppDev <span aria-hidden="true">→</span></a></h3></div>
+          <span class="tag">JavaScript</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/LoginRegistro">LoginRegistro <span aria-hidden="true">→</span></a></h3></div>
+          <span class="tag">JavaScript</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/portfolioproject">portfolioproject <span aria-hidden="true">→</span></a></h3></div>
+          <span class="tag">JavaScript</span>
+        </article>
+        <article>
+          <div><h3><a href="https://github.com/Aldoveloper/Aldoveloper.github.io">Código de este portafolio <span aria-hidden="true">→</span></a></h3></div>
+          <span class="tag">HTML · CSS · JavaScript</span>
+        </article>
       </div>
     </section>
 
-    <section class="py-16 px-6 bg-white text-center" id="habilidades">
-      <h2 class="text-3xl font-bold mb-10" data-aos="fade-up">
-        Mi Stack Tecnológico
-      </h2>
-
-      <div
-        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 max-w-6xl mx-auto"
-      >
-        <div class="skill-card" data-aos="zoom-in">
-          <img
-            src="assets/img/icons/html5.svg"
-            alt="HTML"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>HTML</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="50">
-          <img
-            src="assets/img/icons/css.svg"
-            alt="CSS"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>CSS</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
-          <img
-            src="assets/img/icons/javascript.svg"
-            alt="JavaScript"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>JavaScript</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="150">
-          <img
-            src="assets/img/icons/react.svg"
-            alt="React"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>React</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
-          <img
-            src="assets/img/icons/vuedotjs.svg"
-            alt="Vue.js"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Vue.js</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="250">
-          <img
-            src="assets/img/icons/nextdotjs.svg"
-            alt="Next.js"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Next.js</p>
-        </div>
-
-        <div class="skill-card" data-aos="zoom-in">
-          <img
-            src="assets/img/icons/nodedotjs.svg"
-            alt="Node.js"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Node.js</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="50">
-          <img
-            src="assets/img/icons/fastapi.svg"
-            alt="FastAPI"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>FastAPI</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
-          <img
-            src="assets/img/icons/mongodb.svg"
-            alt="MongoDB"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>MongoDB</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="150">
-          <img
-            src="assets/img/icons/postgresql.svg"
-            alt="PostgreSQL"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>PostgreSQL</p>
-        </div>
-
-        <div class="skill-card" data-aos="zoom-in">
-          <img
-            src="assets/img/icons/arduino.svg"
-            alt="Arduino"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Arduino</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="50">
-          <img
-            src="assets/img/icons/esphome.svg"
-            alt="ESPHome / ESP32-CAM"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>ESP32-CAM</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
-          <img
-            src="assets/img/icons/openai.svg"
-            alt="OpenAI"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>OpenAI</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="150">
-          <img
-            src="assets/img/icons/shopify.svg"
-            alt="Shopify"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Shopify</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
-          <img
-            src="assets/img/icons/git.svg"
-            alt="Git"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Git</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="250">
-          <img
-            src="assets/img/icons/github.svg"
-            alt="GitHub"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>GitHub</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="300">
-          <img
-            src="assets/img/icons/googlegemini.svg"
-            alt="Gemini"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>Gemini</p>
-        </div>
-        <div class="skill-card" data-aos="zoom-in" data-aos-delay="350">
-          <img
-            src="assets/img/icons/phpmyadmin.svg"
-            alt="phpMyAdmin"
-            class="h-10 mx-auto mb-2"
-          />
-          <p>phpMyAdmin</p>
-        </div>
-      </div>
-    </section>
-    <section
-      class="py-16 px-6 bg-gray-100 text-center"
-      id="habilidades-blandas"
-    >
-      <h2 class="text-3xl font-bold mb-10" data-aos="fade-up">
-        Mis Habilidades Clave para el Éxito
-      </h2>
-
-      <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto"
-      >
-        <div class="soft-skill-card" data-aos="zoom-in">
-          <i class="ti ti-message-2 ti-lg text-indigo-500 mb-2"></i>
-          <p class="font-semibold">Comunicación Asertiva</p>
-        </div>
-
-        <div class="soft-skill-card" data-aos="zoom-in" data-aos-delay="50">
-          <i class="ti ti-users ti-lg text-pink-500 mb-2"></i>
-          <p class="font-semibold">Trabajo en Equipo</p>
-        </div>
-
-        <div class="soft-skill-card" data-aos="zoom-in" data-aos-delay="100">
-          <i class="ti ti-bulb ti-lg text-green-500 mb-2"></i>
-          <p class="font-semibold">Resolución de Problemas</p>
-        </div>
-
-        <div class="soft-skill-card" data-aos="zoom-in" data-aos-delay="150">
-          <i class="ti ti-rocket ti-lg text-orange-500 mb-2"></i>
-          <p class="font-semibold">Autogestión y Proactividad</p>
-        </div>
-
-        <div class="soft-skill-card" data-aos="zoom-in" data-aos-delay="200">
-          <i class="ti ti-exchange ti-lg text-cyan-500 mb-2"></i>
-          <p class="font-semibold">Adaptabilidad al Cambio</p>
-        </div>
-
-        <div class="soft-skill-card" data-aos="zoom-in" data-aos-delay="250">
-          <i class="ti ti-focus-centered ti-lg text-purple-500 mb-2"></i>
-          <p class="font-semibold">Orientación al Detalle</p>
+    <section class="experience" id="experiencia" aria-labelledby="experience-title">
+      <div class="shell section experience-grid">
+        <div><p class="eyebrow">Trayectoria profesional</p><h2 id="experience-title">Experiencia</h2></div>
+        <div class="roles">
+          <article>
+            <p class="eyebrow">Alacon</p>
+            <h3>Metrólogo</h3>
+          </article>
+          <article>
+            <p class="eyebrow">TECCLAS · Nov. 2022 – Ene. 2024</p>
+            <h3>Desarrollador Full Stack</h3>
+            <p>Desarrollé interfaces web y móviles con React, Vue y React Native. Integré APIs y WebSockets para monitoreo en tiempo real y automaticé flujos de comercio electrónico y facturación.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section
-      id="contacto"
-      class="py-16 px-6 bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white text-center"
-    >
-      <h2 class="text-3xl font-bold mb-4">¿Quieres contactarme?</h2>
-      <p class="mb-6 text-gray-300">
-        Estoy disponible para colaborar en proyectos de desarrollo, IoT o
-        innovación tecnológica.
-      </p>
-
-      <div class="flex justify-center space-x-6 text-3xl mb-8">
-        <a
-          href="https://www.linkedin.com/in/aldo-florez-dev"
-          target="_blank"
-          aria-label="LinkedIn"
-          class="hover:text-blue-400 transition transform hover:scale-110"
-        >
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a
-          href="mailto:florezaldo10@gmail.com"
-          aria-label="Email"
-          class="hover:text-red-400 transition transform hover:scale-110"
-        >
-          <i class="ti ti-mail"></i>
-        </a>
-        <a
-          href="https://wa.me/573232041158?text=Hola%20Aldo,%20quiero%20trabajar%20contigo"
-          target="_blank"
-          aria-label="WhatsApp"
-          class="hover:text-green-400 transition transform hover:scale-110"
-        >
-          <i class="fab fa-whatsapp"></i>
-        </a>
-        <a
-          href="https://github.com/Aldoveloper"
-          target="_blank"
-          aria-label="GitHub"
-          class="hover:text-gray-400 transition transform hover:scale-110"
-        >
-          <i class="fab fa-github"></i>
-        </a>
-      </div>
-      <!-- <div class="mt-8">
-            <p class="mb-3 text-lg font-semibold text-white">¡Comparte mi perfil en tus redes sociales!</p>
-            <div class="flex justify-center space-x-4">
-                <a href="https://wa.me/?text=¡Mira%20el%20perfil%20de%20Aldo%20Florez!%20https://aldoveloper.github.io/"
-                    target="_blank" title="Compartir en WhatsApp"
-                    class="text-green-400 hover:text-green-500 text-2xl transition"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u=https://aldoveloper.github.io/" target="_blank"
-                    title="Compartir en Facebook" class="text-blue-400 hover:text-blue-500 text-2xl transition"><i
-                        class="fab fa-facebook"></i></a>
-                <a href="https://twitter.com/intent/tweet?url=https://aldoveloper.github.io/&text=¡Mira%20el%20perfil%20de%20Aldo%20Florez!"
-                    target="_blank" title="Compartir en X"
-                    class="text-blue-300 hover:text-blue-400 text-2xl transition"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://aldoveloper.github.io/"
-                    target="_blank" title="Compartir en LinkedIn"
-                    class="text-blue-500 hover:text-blue-600 text-2xl transition"><i class="fab fa-linkedin"></i></a>
-            </div>
-        </div> -->
+    <section id="habilidades" class="shell section skills-section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Tecnologías</h2>
+      <ul class="skill-list" aria-label="Tecnologías utilizadas">
+        <li>React</li><li>Vue.js</li><li>React Native</li><li>Node.js</li><li>FastAPI</li>
+        <li>Python</li><li>PostgreSQL</li><li>WebSockets</li><li>Arduino</li><li>ESP32-CAM</li><li>YOLO</li>
+      </ul>
     </section>
+  </main>
 
-    <footer class="bg-gray-900 text-white text-center py-6">
-      <p class="text-sm text-gray-400">
-        © 2025 Aldo Florez — Hecho con
-        <span class="text-red-500">&hearts;</span> en Colombia
-      </p>
-      <a
-        href="assets/CV-Aldo-Florez.pdf.pdf"
-        download
-        class="mt-4 inline-flex items-center gap-2 text-sm text-indigo-400 hover:underline"
-      >
-        <i class="ti ti-download"></i> Descargar mi CV
-      </a>
-    </footer>
+  <footer id="contacto">
+    <div class="shell section">
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos de tu proyecto.</h2>
+      <div class="actions">
+        <a class="button primary" href="mailto:florezaldo10@gmail.com">Enviar correo <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="https://www.linkedin.com/in/aldo-florez-dev">LinkedIn <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="https://wa.me/573232041158">WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="footer-bottom">
+        <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">af.</span> Aldo Florez</a>
+        <button type="button" class="text-link" id="open-chat" aria-haspopup="dialog" hidden>Preguntar a Aldo AI <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  </body>
+  <dialog id="chat" aria-labelledby="chat-title">
+    <div class="chat-heading">
+      <h2 id="chat-title">Aldo AI</h2>
+      <form method="dialog"><button class="button secondary" type="submit">Cerrar</button></form>
+    </div>
+    <p>Pregunta sobre mi trayectoria, mis proyectos o las tecnologías que uso.</p>
+    <div class="chat-presets">
+      <button type="button" class="button secondary" data-answer="Aldo Florez es desarrollador full stack e ingeniero mecatrónico. Trabaja con aplicaciones web y móviles, IoT y visión artificial.">¿Quién es Aldo?</button>
+      <button type="button" class="button secondary" data-answer="Aldo trabajó como metrólogo en Alacon y como desarrollador Full Stack en TECCLAS entre noviembre de 2022 y enero de 2024.">¿Dónde ha trabajado?</button>
+      <button type="button" class="button secondary" data-answer="Aldo utiliza React, Vue.js, React Native, Node.js, FastAPI, Arduino y YOLO, entre otras tecnologías.">¿Qué tecnologías usa?</button>
+    </div>
+    <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversación" tabindex="0"></div>
+    <form id="chat-form">
+      <label for="chat-input">Tu pregunta</label>
+      <div class="chat-input-row">
+        <input id="chat-input" name="pregunta" required maxlength="500" autocomplete="off">
+        <button class="button primary" type="submit">Enviar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
 </html>
