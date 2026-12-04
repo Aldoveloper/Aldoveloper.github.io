@@ -57,3 +57,21 @@ chatForm.addEventListener("submit", async (event) => {
     if (chat.open && document.activeElement === document.body) chatInput.focus();
   }
 });
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+
+      // Leave content that is already visible or receiving focus in place.
+      if (entry.boundingClientRect.top > window.innerHeight * 0.65 &&
+          !entry.target.contains(document.activeElement)) {
+        entry.target.classList.add("is-entering");
+      }
+      revealObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -24px 0px" });
+
+  document.querySelectorAll("[data-reveal]").forEach((element) => revealObserver.observe(element));
+}
